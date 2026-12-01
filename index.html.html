@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>긴자진 탐험</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#e9ebe6;--fg:#1b1d22;--mute:#5f6368;--line:#c4c8bf;--panel:#f5f6f2;--deong:#b3342b;--kung:#2b5a86;--deok:#b88a12;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--fg:#e8e6df;--mute:#a2a5ab;--line:#2c3037;--panel:#1d2025;--deong:#e0574c;--kung:#5b8fc4;--deok:#e2b542;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171b;--fg:#e8e6df;--mute:#a2a5ab;--line:#2c3037;--panel:#1d2025;--deong:#e0574c;--kung:#5b8fc4;--deok:#e2b542;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:26px 18px 56px}
+h1{font-family:"Nanum Myeongjo",serif;font-size:2.1rem;margin:0 0 4px}
+h2{font-family:"Nanum Myeongjo",serif;font-size:1.3rem;margin:34px 0 10px}
+.lead{color:var(--mute);margin:0 0 18px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px}
+.q b{color:var(--deong)}
+.modes{display:flex;gap:8px;margin:18px 0}
+.modes button,.chips button,.jump{font:inherit;font-weight:500;padding:10px 16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;cursor:pointer}
+.modes button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--kung);outline-offset:2px}
+.hb{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-family:"Nanum Myeongjo",serif;font-size:4rem;font-weight:800;line-height:1}
+.unit{color:var(--mute)}
+.term{margin-left:auto;font-family:"Nanum Myeongjo",serif;font-size:1.35rem;font-weight:700;color:var(--deong)}
+input[type=range]{width:100%;margin:14px 0 4px;accent-color:var(--deong);height:36px}
+.row{display:flex;justify-content:space-between;color:var(--mute);font-size:.85rem}
+.jumps{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 12px}
+.grp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--panel);border-radius:6px;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.05rem;color:var(--mute);transition:background .06s,transform .06s}
+.cell.first{border-color:var(--fg)}
+.cell.s-덩{color:var(--deong)}.cell.s-쿵{color:var(--kung)}.cell.s-덕{color:var(--deok)}
+.cell.on{color:#fff;transform:scale(1.1)}
+.cell.on.s-덩{background:var(--deong)}.cell.on.s-쿵{background:var(--kung)}.cell.on.s-덕{background:var(--deok)}
+.cell.on.s-{background:var(--mute)}
+.meter{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.bar{flex:1;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--deok);transition:width .3s}
+.sing{font-family:"Nanum Myeongjo",serif;font-size:1.25rem;font-weight:700;text-align:center;margin:8px 0 18px}
+#play{font:inherit;font-weight:700;font-size:1.1rem;padding:14px 32px;border:0;border-radius:10px;background:var(--deong);color:#fff;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.stage{margin:0 0 6px;font-weight:700}
+#sum{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:18px;min-height:3.4em}
+label.chk{display:flex;gap:8px;align-items:center;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.cell,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>긴자진 탐험</h1>
+<p class="lead">민요 쾌지나 칭칭나네의 한배를 직접 바꿔 보며 음악이 어떻게 달라지는지 찾아봐요.</p>
+
+<div class="q"><b>찾아볼 것 1</b> 한배가 빨라지면 장구 소리의 간격은 어떻게 달라질까요?</div>
+<div class="q"><b>찾아볼 것 2</b> 한배가 느릴 때와 빠를 때 소리(잔가락)의 개수는 어떻게 다를까요?</div>
+<div class="q"><b>찾아볼 것 3</b> 느린 한배와 빠른 한배에서 느낌은 어떻게 다를까요?</div>
+
+<div class="modes" role="group" aria-label="탐구 방법">
+  <button id="mManual" aria-pressed="true">내가 조절하기</button>
+  <button id="mAuto" aria-pressed="false">긴자진 흐름 듣기</button>
+</div>
+
+<div class="hb">
+  <span class="num" id="num">45</span><span class="unit">대박/분</span>
+  <span class="term" id="term">느린 한배</span>
+</div>
+<input type="range" id="bpm" min="40" max="150" value="45" aria-label="한배">
+<div class="row"><span>느리게 (긴)</span><span>빠르게 (자진)</span></div>
+<div class="jumps">
+  <button class="jump" id="jSlow">느린 한배로</button>
+  <button class="jump" id="jFast">빠른 한배로</button>
+</div>
+
+<div class="grid" id="grid" aria-label="굿거리 12박 장단"></div>
+<div class="meter"><span>잔가락</span><div class="bar"><i id="bar"></i></div><span id="cnt">2 / 12</span></div>
+<p class="sing">장단에 맞춰 “쾌지나 칭칭 나네” 를 따라 불러 보세요</p>
+
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+  <button id="play" aria-pressed="false">재생</button>
+</div>
+
+<h2>탐구 노트</h2>
+<p class="lead">들어 보고 느낀 점을 골라 보세요. 한 단계에 하나씩 고르면 돼요.</p>
+<div id="notes"></div>
+<div id="sum">느낌을 고르면 이곳에 나만의 긴자진 정리가 나타나요.</div>
+</main>
+
+<script>
+(function(){
+var D='덩',K='쿵',T='덕';
+var mk=function(o){var a=new Array(12).fill('');for(var k in o)a[+k]=o[k];return a;};
+var LV=[
+ mk({0:D,6:K}),
+ mk({0:D,3:T,6:D,9:K}),
+ mk({0:D,2:T,3:K,5:T,6:D,8:T,9:K,11:T}),
+ mk({0:D,1:T,2:T,3:K,4:T,5:T,6:D,7:T,8:T,9:K,10:T,11:T})
+];
+var $=function(i){return document.getElementById(i)};
+var out,rng=$('bpm'),bpm=45,playing=false,auto=false,ctx,timer,step=0,next=0,queue=[],cells=[],lvl=0;
+function level(b){return b<55?3:b<80?2:b<110?1:0;}
+function term(b){return b<65?'느린 한배':b<100?'보통 한배':'빠른 한배';}
+function curLv(){return level(bpm);}
+function build(){
+  var g=$('grid');g.innerHTML='';cells=[];
+  var p=LV[lvl];
+  for(var i=0;i<4;i++){
+    var r=document.createElement('div');r.className='grp';
+    for(var j=0;j<3;j++){
+      var x=i*3+j,c=document.createElement('div');
+      c.className='cell s-'+p[x]+(j===0?' first':'');c.textContent=p[x]||'·';
+      r.appendChild(c);cells[x]=c;
+    }
+    g.appendChild(r);
+  }
+  var n=p.filter(Boolean).length;
+  $('cnt').textContent=n+' / 12';$('bar').style.width=(n/12*100)+'%';
+}
+function show(){
+  $('num').textContent=Math.round(bpm);$('term').textContent=term(bpm);rng.value=bpm;
+  var l=curLv();if(l!==lvl){lvl=l;build();}
+}
+rng.oninput=function(){bpm=+rng.value;show();};
+$('jSlow').onclick=function(){setMode(false);bpm=45;show();start();};
+$('jFast').onclick=function(){setMode(false);bpm=130;show();start();};
+function setMode(a){auto=a;$('mAuto').setAttribute('aria-pressed',a);$('mManual').setAttribute('aria-pressed',!a);}
+$('mManual').onclick=function(){setMode(false);};
+$('mAuto').onclick=function(){setMode(true);bpm=45;show();step=0;start(true);};
+
+/* 장구 소리 합성: 궁편(왼쪽 큰 북, 궁채) + 채편(오른쪽 작은 북, 열채) */
+function osc(t,f0,f1,dec,g0,type){
+  var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dec*.5);
+  g.gain.setValueAtTime(g0,t);g.gain.exponentialRampToValueAtTime(.001,t+dec);
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+dec+.05);
+}
+function nz(t,dur,type,f,q,g0){
+  var n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+  var s=ctx.createBufferSource();s.buffer=b;
+  var fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+  var g=ctx.createGain();g.gain.value=g0;s.connect(fl);fl.connect(g);g.connect(out);s.start(t);
+}
+function gung(t,v){ /* 궁편: 깊고 둥근 울림 */
+  osc(t,118,74,.55,.75*v,'sine');
+  osc(t,205,150,.28,.28*v,'triangle');
+  nz(t,.05,'lowpass',500,.7,.5*v);
+}
+function chae(t,v){ /* 채편: 얇은 가죽의 맑고 짧은 소리 */
+  osc(t,360,300,.16,.34*v,'sine');
+  osc(t,590,520,.09,.2*v,'sine');
+  osc(t,930,800,.06,.12*v,'sine');
+  nz(t,.03,'highpass',3200,.7,.55*v);
+  nz(t,.1,'bandpass',5200,1.4,.16*v);
+}
+function hit(s,t){
+  if(s===K)gung(t,.9);
+  else if(s===T)chae(t,.6);
+  else if(s===D){gung(t,1.9);chae(t,1.7);nz(t,.05,'bandpass',1800,.8,.8);}
+}
+function tick(){
+  while(next<ctx.currentTime+.12){
+    var s=LV[lvl][step];if(s)hit(s,next);
+    queue.push({i:step,t:next});
+    next+=60/bpm/3;step++;
+    if(step>=12){
+      step=0;
+      if(auto){bpm=Math.min(140,bpm+9.5);if(bpm>=140){auto=false;setMode(false);}}
+      show();
+    }
+  }
+}
+function draw(){
+  if(!playing)return;
+  var now=ctx.currentTime;
+  while(queue.length&&queue[0].t<=now){
+    var q=queue.shift();
+    cells.forEach(function(c){c.classList.remove('on')});
+    if(cells[q.i])cells[q.i].classList.add('on');
+  }
+  requestAnimationFrame(draw);
+}
+function start(){
+  if(playing)return;
+  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  if(!out){out=ctx.createDynamicsCompressor();out.threshold.value=-3;out.knee.value=6;out.ratio.value=3;out.attack.value=.003;out.release.value=.1;out.connect(ctx.destination);}
+  if(ctx.resume)ctx.resume();
+  playing=true;step=0;queue=[];next=ctx.currentTime+.08;
+  timer=setInterval(tick,25);requestAnimationFrame(draw);
+  $('play').textContent='멈춤';$('play').setAttribute('aria-pressed','true');
+}
+function stop(){
+  playing=false;clearInterval(timer);queue=[];
+  cells.forEach(function(c){c.classList.remove('on')});
+  $('play').textContent='재생';$('play').setAttribute('aria-pressed','false');
+}
+$('play').onclick=function(){playing?stop():start();};
+
+var STAGES=['느린 한배','보통 한배','빠른 한배'];
+var WORDS=['느긋해요','차분해요','설레요','신나요','들썩여요','몰아쳐요'];
+var pick=[null,null,null];
+STAGES.forEach(function(s,i){
+  var h=document.createElement('p');h.className='stage';h.textContent=s+'에서는 이런 느낌이에요';
+  var c=document.createElement('div');c.className='chips';
+  WORDS.forEach(function(w){
+    var b=document.createElement('button');b.textContent=w;b.setAttribute('aria-pressed','false');
+    b.onclick=function(){
+      pick[i]=w;
+      Array.prototype.forEach.call(c.children,function(x){x.setAttribute('aria-pressed',x===b)});
+      summary();
+    };
+    c.appendChild(b);
+  });
+  $('notes').appendChild(h);$('notes').appendChild(c);
+});
+function summary(){
+  var parts=pick.map(function(w,i){return w?STAGES[i]+'는 “'+w+'”':null}).filter(Boolean);
+  var done=pick.every(Boolean);
+  $('sum').textContent=(done?'나의 긴자진 정리: ':'')+parts.join(', ')+(done?'. 긴소리에서 자진소리로 이어지면 한배는 빨라지고 잔가락은 줄어 단순해져요.':'');
+}
+show();build();
+})();
+</script>
+</body>
+</html>
