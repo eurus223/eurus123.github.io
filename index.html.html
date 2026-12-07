@@ -3,90 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>긴자진 탐험</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<title>한배 탐험</title>
 <style>
-:root{--bg:#e9ebe6;--fg:#1b1d22;--mute:#5f6368;--line:#c4c8bf;--panel:#f5f6f2;--deong:#b3342b;--kung:#2b5a86;--deok:#b88a12;
+:root{--bg:#e9ebe6;--fg:#1b1d22;--mute:#555a60;--line:#b9bdb4;--panel:#f5f6f2;--deong:#b3342b;--kung:#2b5a86;--deok:#8f6a06;--onc:#fff;
+ --serif:"Nanum Myeongjo","Noto Serif KR","Batang",serif;--sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--fg:#e8e6df;--mute:#a2a5ab;--line:#2c3037;--panel:#1d2025;--deong:#e0574c;--kung:#5b8fc4;--deok:#e2b542;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15171b;--fg:#e8e6df;--mute:#a2a5ab;--line:#2c3037;--panel:#1d2025;--deong:#e0574c;--kung:#5b8fc4;--deok:#e2b542;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--fg:#e8e6df;--mute:#a9acb2;--line:#3a3f47;--panel:#1d2025;--deong:#e0574c;--kung:#6a9bd0;--deok:#e2b542;--onc:#15171b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171b;--fg:#e8e6df;--mute:#a9acb2;--line:#3a3f47;--panel:#1d2025;--deong:#e0574c;--kung:#6a9bd0;--deok:#e2b542;--onc:#15171b;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;font-size:17px}
-main{max-width:760px;margin:0 auto;padding:26px 18px 56px}
-h1{font-family:"Nanum Myeongjo",serif;font-size:2.1rem;margin:0 0 4px}
-h2{font-family:"Nanum Myeongjo",serif;font-size:1.3rem;margin:34px 0 10px}
-.lead{color:var(--mute);margin:0 0 18px}
-.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px}
-.q b{color:var(--deong)}
-.modes{display:flex;gap:8px;margin:18px 0}
-.modes button,.chips button,.jump{font:inherit;font-weight:500;padding:10px 16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;font-size:18px}
+main{max-width:780px;margin:0 auto;padding:24px 16px 56px}
+h1{font-family:var(--serif);font-size:2.1rem;margin:0 0 4px}
+h2{font-family:var(--serif);font-size:1.35rem;margin:30px 0 8px}
+.lead{color:var(--mute);margin:0 0 16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.box ol,.box ul{margin:6px 0 0;padding-left:1.3rem}
+.box b{color:var(--deong)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.sw{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border:2px solid currentColor;border-radius:6px;font-family:var(--serif);font-weight:800;margin-right:6px;vertical-align:middle}
+.sw.s-덩{color:var(--deong)}.sw.s-쿵{color:var(--kung)}.sw.s-덕{color:var(--deok)}
+button{font:inherit;min-height:46px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.modes button,.chips button,.jump{font-weight:500;padding:8px 16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;cursor:pointer}
 .modes button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--kung);outline-offset:2px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--kung);outline-offset:2px}
+#play{font-weight:700;font-size:1.15rem;padding:10px 34px;border:0;border-radius:10px;background:var(--deong);color:#fff;cursor:pointer}
+.bar1{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 16px}
 .hb{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.num{font-family:"Nanum Myeongjo",serif;font-size:4rem;font-weight:800;line-height:1}
+.num{font-family:var(--serif);font-size:3.8rem;font-weight:800;line-height:1}
 .unit{color:var(--mute)}
-.term{margin-left:auto;font-family:"Nanum Myeongjo",serif;font-size:1.35rem;font-weight:700;color:var(--deong)}
-input[type=range]{width:100%;margin:14px 0 4px;accent-color:var(--deong);height:36px}
-.row{display:flex;justify-content:space-between;color:var(--mute);font-size:.85rem}
-.jumps{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 12px}
+.term{margin-left:auto;font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--deong)}
+input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--deong);height:40px}
+.row{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 12px}
 .grp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--panel);border-radius:6px;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.05rem;color:var(--mute);transition:background .06s,transform .06s}
-.cell.first{border-color:var(--fg)}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--panel);border-radius:6px;font-family:var(--serif);font-weight:800;font-size:1.1rem;color:var(--mute)}
+.cell.first{border:2px solid var(--fg)}
 .cell.s-덩{color:var(--deong)}.cell.s-쿵{color:var(--kung)}.cell.s-덕{color:var(--deok)}
-.cell.on{color:#fff;transform:scale(1.1)}
+.cell.on{color:var(--onc);outline:3px solid var(--fg);outline-offset:1px}
 .cell.on.s-덩{background:var(--deong)}.cell.on.s-쿵{background:var(--kung)}.cell.on.s-덕{background:var(--deok)}
 .cell.on.s-{background:var(--mute)}
-.meter{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
-.bar{flex:1;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--deok);transition:width .3s}
-.sing{font-family:"Nanum Myeongjo",serif;font-size:1.25rem;font-weight:700;text-align:center;margin:8px 0 18px}
-#play{font:inherit;font-weight:700;font-size:1.1rem;padding:14px 32px;border:0;border-radius:10px;background:var(--deong);color:#fff;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
-.stage{margin:0 0 6px;font-weight:700}
-#sum{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:18px;min-height:3.4em}
-label.chk{display:flex;gap:8px;align-items:center;margin-top:14px}
-@media (prefers-reduced-motion:reduce){.cell,.bar i{transition:none}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}body{font-size:17px}}
+.meter{display:flex;align-items:center;gap:12px;margin:6px 0 8px}
+.bar{flex:1;height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--deok)}
+#status{color:var(--mute);margin:0 0 12px;min-height:1.6em}
+.sing{font-family:var(--serif);font-size:1.25rem;font-weight:700;text-align:center;margin:12px 0}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:500}
+.stage{margin:12px 0 4px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+#fb{min-height:1.6em;color:var(--mute);margin:0 0 6px}
+#sum{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px}
+#sum p{margin:2px 0}
+.foot{color:var(--mute);font-size:.85rem;margin-top:26px}
 </style>
 </head>
 <body>
 <main>
-<h1>긴자진 탐험</h1>
-<p class="lead">민요 쾌지나 칭칭나네의 한배를 직접 바꿔 보며 음악이 어떻게 달라지는지 찾아봐요.</p>
+<h1>한배 탐험</h1>
+<p class="lead">민요 “쾌지나 칭칭나네”의 장구 장단을 들으며, 한배(빠르기)가 달라지면 소리가 어떻게 바뀌는지 찾아봐요.</p>
+<p class="lead"><b>한배</b>는 음악의 빠르기예요. <b>잔가락</b>은 큰 박 사이사이에 들어가는 작은 장구 소리예요.</p>
 
-<div class="q"><b>찾아볼 것 1</b> 한배가 빨라지면 장구 소리의 간격은 어떻게 달라질까요?</div>
-<div class="q"><b>찾아볼 것 2</b> 한배가 느릴 때와 빠를 때 소리(잔가락)의 개수는 어떻게 다를까요?</div>
-<div class="q"><b>찾아볼 것 3</b> 느린 한배와 빠른 한배에서 느낌은 어떻게 다를까요?</div>
+<div class="box"><b>이렇게 해 봐요</b>
+<ol>
+<li>[재생]을 눌러 장구 소리를 들어요.</li>
+<li>한배 막대를 움직이며 느린 소리와 빠른 소리를 비교해요.</li>
+<li>큰 박에 맞춰 손뼉을 치거나 “쾌지나 칭칭 나네”를 따라 불러요.</li>
+<li>아래 탐구 노트에 찾은 점을 골라요.</li>
+</ol></div>
 
-<div class="modes" role="group" aria-label="탐구 방법">
-  <button id="mManual" aria-pressed="true">내가 조절하기</button>
-  <button id="mAuto" aria-pressed="false">긴자진 흐름 듣기</button>
+<div class="box"><b>찾아볼 것</b>
+<ol>
+<li>한배가 빨라지면 장구 소리의 간격은 어떻게 달라질까요?</li>
+<li>한배가 느릴 때와 빠를 때 소리(잔가락)의 개수는 어떻게 다를까요?</li>
+<li>느린 한배와 빠른 한배에서 느낌은 어떻게 다를까요?</li>
+</ol></div>
+
+<div class="box"><b>칸 읽는 법</b> <span style="color:var(--mute)">(소리가 날 때마다 칸이 켜져요)</span>
+<div class="legend" style="margin-top:8px">
+<span><span class="sw s-덩">덩</span>양쪽 북을 함께 크게</span>
+<span><span class="sw s-쿵">쿵</span>왼쪽 북, 낮은 소리</span>
+<span><span class="sw s-덕">덕</span>오른쪽 북, 높고 작은 소리</span>
+<span><span class="sw" style="color:var(--mute);border-width:1px">·</span>쉬는 칸</span>
+</div>
+<p style="margin:8px 0 0;color:var(--mute);font-size:.92rem">굵은 테두리 칸은 큰 박이 시작되는 곳이에요. 전체 12칸에 큰 박이 4번 있어요(3칸씩 한 묶음).</p></div>
+
+<div class="bar1">
+<button id="play" aria-pressed="false">재생</button>
+<button class="jump" id="jSlow">느린 한배로</button>
+<button class="jump" id="jFast">빠른 한배로</button>
+<button class="jump" id="reset">처음부터 다시</button>
+</div>
+<div class="modes" role="group" aria-label="듣는 방법">
+<button id="mManual" aria-pressed="true">내가 조절하기</button>
+<button id="mAuto" aria-pressed="false">느린 한배에서 빠른 한배까지 이어 듣기</button>
 </div>
 
 <div class="hb">
-  <span class="num" id="num">45</span><span class="unit">대박/분</span>
-  <span class="term" id="term">느린 한배</span>
+<span class="num" id="num">45</span><span class="unit">큰 박/분</span>
+<span class="term" id="term">느린 한배</span>
 </div>
-<input type="range" id="bpm" min="40" max="150" value="45" aria-label="한배">
-<div class="row"><span>느리게 (긴)</span><span>빠르게 (자진)</span></div>
-<div class="jumps">
-  <button class="jump" id="jSlow">느린 한배로</button>
-  <button class="jump" id="jFast">빠른 한배로</button>
-</div>
+<input type="range" id="bpm" min="40" max="150" value="45" aria-label="한배 조절 막대">
+<div class="row"><span>◀ 느리게</span><span>빠르게 ▶</span></div>
+<p style="color:var(--mute);margin:4px 0 0;font-size:.92rem">숫자는 1분 동안 큰 박이 나오는 횟수예요. 클수록 빨라요.</p>
 
-<div class="grid" id="grid" aria-label="굿거리 12박 장단"></div>
-<div class="meter"><span>잔가락</span><div class="bar"><i id="bar"></i></div><span id="cnt">2 / 12</span></div>
-<p class="sing">장단에 맞춰 “쾌지나 칭칭 나네” 를 따라 불러 보세요</p>
+<div class="grid" id="grid" aria-label="장구 장단 12칸"></div>
+<div class="meter"><span>잔가락</span><div class="bar"><i id="bar"></i></div><span id="cnt">8 / 12</span></div>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="sing">장단에 맞춰 “쾌지나 칭칭 나네”를 따라 불러 보세요</p>
 
-<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-  <button id="play" aria-pressed="false">재생</button>
-</div>
+<details><summary>소리가 나지 않아요</summary>
+<p>기기의 볼륨과 무음 모드를 확인하고, [재생]을 다시 눌러 보세요. 소리가 나지 않아도 칸이 켜지는 모습과 잔가락 개수로 한배 비교는 계속할 수 있어요.</p>
+<p><b>소리 없이 하는 방법:</b> 짝과 함께 무릎을 쳐 보세요. 덩은 두 손, 쿵은 왼손, 덕은 오른손으로 치고, 칸의 순서대로 느리게, 그다음 빠르게 쳐 보며 소리 개수를 비교해요.</p></details>
 
 <h2>탐구 노트</h2>
-<p class="lead">들어 보고 느낀 점을 골라 보세요. 한 단계에 하나씩 고르면 돼요.</p>
+<p class="lead">들어 보고 느낀 점을 골라 보세요. 바꾸고 싶으면 다시 누르면 돼요.</p>
 <div id="notes"></div>
-<div id="sum">느낌을 고르면 이곳에 나만의 긴자진 정리가 나타나요.</div>
+<p id="fb" role="status" aria-live="polite"></p>
+<div id="sum" aria-live="polite"></div>
+<p class="foot">이름이나 연락처를 입력하지 않아요. 고른 내용은 이 화면에만 있고 저장되거나 전송되지 않아요. 장구 소리는 기기에서 직접 만들어 내는 소리예요.</p>
 </main>
 
 <script>
@@ -100,13 +137,13 @@ var LV=[
  mk({0:D,1:T,2:T,3:K,4:T,5:T,6:D,7:T,8:T,9:K,10:T,11:T})
 ];
 var $=function(i){return document.getElementById(i)};
-var out,rng=$('bpm'),bpm=45,playing=false,auto=false,ctx,timer,step=0,next=0,queue=[],cells=[],lvl=0;
+var out,rng=$('bpm'),bpm=45,playing=false,auto=false,noAudio=false,ctx,timer,step=0,next=0,queue=[],cells=[],lvl=3,shown=-1,lo=null,hi=null,lastStatus='';
 function level(b){return b<55?3:b<80?2:b<110?1:0;}
 function term(b){return b<65?'느린 한배':b<100?'보통 한배':'빠른 한배';}
-function curLv(){return level(bpm);}
-function build(){
-  var g=$('grid');g.innerHTML='';cells=[];
-  var p=LV[lvl];
+function clock(){return noAudio?performance.now()/1000:ctx.currentTime;}
+function build(l){
+  shown=l;var g=$('grid');g.innerHTML='';cells=[];
+  var p=LV[l];
   for(var i=0;i<4;i++){
     var r=document.createElement('div');r.className='grp';
     for(var j=0;j<3;j++){
@@ -119,18 +156,29 @@ function build(){
   var n=p.filter(Boolean).length;
   $('cnt').textContent=n+' / 12';$('bar').style.width=(n/12*100)+'%';
 }
+function status(){
+  var n=LV[lvl].filter(Boolean).length;
+  var t=(playing?'재생 중':'멈춤')+' · '+term(bpm)+' · 잔가락 '+n+'개'+(noAudio?' · 소리 없이 칸만 따라가요':'');
+  if(t!==lastStatus){lastStatus=t;$('status').textContent=t;}
+}
 function show(){
   $('num').textContent=Math.round(bpm);$('term').textContent=term(bpm);rng.value=bpm;
-  var l=curLv();if(l!==lvl){lvl=l;build();}
+  if(playing){lo=lo===null?bpm:Math.min(lo,bpm);hi=hi===null?bpm:Math.max(hi,bpm);}
+  lvl=level(bpm);if(!playing&&shown!==lvl)build(lvl);
+  status();summary();
 }
 rng.oninput=function(){bpm=+rng.value;show();};
-$('jSlow').onclick=function(){setMode(false);bpm=45;show();start();};
-$('jFast').onclick=function(){setMode(false);bpm=130;show();start();};
 function setMode(a){auto=a;$('mAuto').setAttribute('aria-pressed',a);$('mManual').setAttribute('aria-pressed',!a);}
+$('jSlow').onclick=function(){setMode(false);bpm=45;start();show();};
+$('jFast').onclick=function(){setMode(false);bpm=130;start();show();};
 $('mManual').onclick=function(){setMode(false);};
-$('mAuto').onclick=function(){setMode(true);bpm=45;show();step=0;start(true);};
+$('mAuto').onclick=function(){setMode(true);bpm=45;step=0;start();show();};
+$('reset').onclick=function(){
+  stop();setMode(false);bpm=45;lo=hi=null;pick=[null,null,null,null];$('fb').textContent='';
+  Array.prototype.forEach.call(document.querySelectorAll('.chips button'),function(b){b.setAttribute('aria-pressed','false')});
+  show();
+};
 
-/* 장구 소리 합성: 궁편(왼쪽 큰 북, 궁채) + 채편(오른쪽 작은 북, 열채) */
 function osc(t,f0,f1,dec,g0,type){
   var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';
   o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dec*.5);
@@ -144,40 +192,31 @@ function nz(t,dur,type,f,q,g0){
   var fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;
   var g=ctx.createGain();g.gain.value=g0;s.connect(fl);fl.connect(g);g.connect(out);s.start(t);
 }
-function gung(t,v){ /* 궁편: 깊고 둥근 울림 */
-  osc(t,118,74,.55,.75*v,'sine');
-  osc(t,205,150,.28,.28*v,'triangle');
-  nz(t,.05,'lowpass',500,.7,.5*v);
-}
-function chae(t,v){ /* 채편: 얇은 가죽의 맑고 짧은 소리 */
-  osc(t,360,300,.16,.34*v,'sine');
-  osc(t,590,520,.09,.2*v,'sine');
-  osc(t,930,800,.06,.12*v,'sine');
-  nz(t,.03,'highpass',3200,.7,.55*v);
-  nz(t,.1,'bandpass',5200,1.4,.16*v);
-}
+function gung(t,v){osc(t,118,74,.55,.75*v,'sine');osc(t,205,150,.28,.28*v,'triangle');nz(t,.05,'lowpass',500,.7,.5*v);}
+function chae(t,v){osc(t,360,300,.16,.34*v,'sine');osc(t,590,520,.09,.2*v,'sine');osc(t,930,800,.06,.12*v,'sine');nz(t,.03,'highpass',3200,.7,.55*v);nz(t,.1,'bandpass',5200,1.4,.16*v);}
 function hit(s,t){
   if(s===K)gung(t,.9);
   else if(s===T)chae(t,.6);
   else if(s===D){gung(t,1.9);chae(t,1.7);nz(t,.05,'bandpass',1800,.8,.8);}
 }
 function tick(){
-  while(next<ctx.currentTime+.12){
-    var s=LV[lvl][step];if(s)hit(s,next);
-    queue.push({i:step,t:next});
+  while(next<clock()+.12){
+    var s=LV[lvl][step];if(s&&!noAudio)hit(s,next);
+    queue.push({i:step,t:next,l:lvl});
     next+=60/bpm/3;step++;
     if(step>=12){
       step=0;
-      if(auto){bpm=Math.min(140,bpm+9.5);if(bpm>=140){auto=false;setMode(false);}}
+      if(auto){bpm=Math.min(140,bpm+9.5);if(bpm>=140)setMode(false);}
       show();
     }
   }
 }
 function draw(){
   if(!playing)return;
-  var now=ctx.currentTime;
+  var now=clock();
   while(queue.length&&queue[0].t<=now){
     var q=queue.shift();
+    if(q.l!==shown)build(q.l);
     cells.forEach(function(c){c.classList.remove('on')});
     if(cells[q.i])cells[q.i].classList.add('on');
   }
@@ -185,31 +224,44 @@ function draw(){
 }
 function start(){
   if(playing)return;
-  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
-  if(!out){out=ctx.createDynamicsCompressor();out.threshold.value=-3;out.knee.value=6;out.ratio.value=3;out.attack.value=.003;out.release.value=.1;out.connect(ctx.destination);}
-  if(ctx.resume)ctx.resume();
-  playing=true;step=0;queue=[];next=ctx.currentTime+.08;
+  if(!noAudio){
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      if(!out){out=ctx.createDynamicsCompressor();out.threshold.value=-3;out.knee.value=6;out.ratio.value=3;out.attack.value=.003;out.release.value=.1;out.connect(ctx.destination);}
+      if(ctx.resume)ctx.resume();
+    }catch(e){noAudio=true;}
+  }
+  playing=true;step=0;queue=[];next=clock()+.08;
   timer=setInterval(tick,25);requestAnimationFrame(draw);
   $('play').textContent='멈춤';$('play').setAttribute('aria-pressed','true');
+  lo=lo===null?bpm:Math.min(lo,bpm);hi=hi===null?bpm:Math.max(hi,bpm);
+  status();
 }
 function stop(){
-  playing=false;clearInterval(timer);queue=[];
+  playing=false;clearInterval(timer);queue=[];setMode(false);
+  if(out){out.disconnect();out=null;}
+  if(shown!==lvl)build(lvl);
   cells.forEach(function(c){c.classList.remove('on')});
   $('play').textContent='재생';$('play').setAttribute('aria-pressed','false');
+  status();
 }
 $('play').onclick=function(){playing?stop():start();};
 
-var STAGES=['느린 한배','보통 한배','빠른 한배'];
-var WORDS=['느긋해요','차분해요','설레요','신나요','들썩여요','몰아쳐요'];
-var pick=[null,null,null];
-STAGES.forEach(function(s,i){
-  var h=document.createElement('p');h.className='stage';h.textContent=s+'에서는 이런 느낌이에요';
+var pick=[null,null,null,null];
+var QS=[
+ {t:'느린 한배에서는 이런 느낌이에요',w:['느긋해요','차분해요','설레요','신나요','들썩여요','몰아쳐요']},
+ {t:'보통 한배에서는 이런 느낌이에요',w:['느긋해요','차분해요','설레요','신나요','들썩여요','몰아쳐요']},
+ {t:'빠른 한배에서는 이런 느낌이에요',w:['느긋해요','차분해요','설레요','신나요','들썩여요','몰아쳐요']},
+ {t:'느린 한배에서 빠른 한배로 가면 잔가락(소리 개수)은?',w:['많아져요','적어져요','그대로예요']}
+];
+QS.forEach(function(q,i){
+  var h=document.createElement('p');h.className='stage';h.textContent=q.t;
   var c=document.createElement('div');c.className='chips';
-  WORDS.forEach(function(w){
+  q.w.forEach(function(w){
     var b=document.createElement('button');b.textContent=w;b.setAttribute('aria-pressed','false');
     b.onclick=function(){
       pick[i]=w;
       Array.prototype.forEach.call(c.children,function(x){x.setAttribute('aria-pressed',x===b)});
+      if(i===3)$('fb').textContent=(w==='적어져요')?'잘 찾았어요! 어떤 소리가 줄어드는지 말해 볼까요?':'한 번 더 들어 볼까요? 느린 한배와 빠른 한배에서 켜지는 칸을 하나씩 세어 보세요.';
       summary();
     };
     c.appendChild(b);
@@ -217,11 +269,15 @@ STAGES.forEach(function(s,i){
   $('notes').appendChild(h);$('notes').appendChild(c);
 });
 function summary(){
-  var parts=pick.map(function(w,i){return w?STAGES[i]+'는 “'+w+'”':null}).filter(Boolean);
-  var done=pick.every(Boolean);
-  $('sum').textContent=(done?'나의 긴자진 정리: ':'')+parts.join(', ')+(done?'. 긴소리에서 자진소리로 이어지면 한배는 빨라지고 잔가락은 줄어 단순해져요.':'');
+  var s=$('sum'),L=[];
+  ['느린','보통','빠른'].forEach(function(n,i){if(pick[i])L.push(n+' 한배는 “'+pick[i]+'”');});
+  var html='<b>나의 탐구 결과</b>';
+  html+='<p>들어 본 한배: '+(lo===null?'아직 없어요':Math.round(lo)+' ~ '+Math.round(hi)+' 큰 박/분')+'</p>';
+  html+='<p>느낌: '+(L.length?L.join(', '):'아직 고르지 않았어요')+'</p>';
+  html+='<p>잔가락 변화: '+(pick[3]?'느린 한배에서 빠른 한배로 가면 “'+pick[3]+'”':'아직 고르지 않았어요')+'</p>';
+  s.innerHTML=html;
 }
-show();build();
+show();
 })();
 </script>
 </body>
